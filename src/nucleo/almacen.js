@@ -28,7 +28,7 @@ export function crearAlmacen(storage = globalThis.localStorage) {
 
 // Casos de uso del progreso: viven acá para que las vistas no conozcan la forma del estado.
 export const progreso = {
-  marcarLeido: (a, id) => a.actualizar((s) => ({ leidos: { ...s.leidos, [id]: true } })),
+  marcarLeido: (a, id) => (globalThis.gcEvento?.('leccion', id), a.actualizar((s) => ({ leidos: { ...s.leidos, [id]: true } }))),
   marcarLab: (a, id) => a.actualizar((s) => ({ labs: { ...s.labs, [id]: true } })),
   responder: (a, id, ok) => a.actualizar((s) => ({ respuestas: { ...s.respuestas, [id]: { ok, t: Date.now() } } })),
   falladas: (s) => Object.entries(s.respuestas).filter(([, r]) => !r.ok).map(([id]) => id),

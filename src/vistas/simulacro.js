@@ -40,7 +40,7 @@ export function vistaSimulacro(raiz, { n }, { almacen }) {
     contar();
     lista.replaceChildren(...(tanda.length ? tanda.map((q) => h('div', { class: 'simulacro__item' },
       h('a', { class: 'simulacro__origen', href: `#/modulo/${q.modulo.id}?s=teoria` }, `TP ${q.modulo.tp}: ${q.modulo.titulo}`),
-      pregunta(q, { alResponder: (ok) => { hechas++; bien += ok; contar(); progreso.responder(almacen, q.id, ok); } })))
+      pregunta(q, { alResponder: (ok) => { hechas++; bien += ok; contar(); progreso.responder(almacen, q.id, ok); if (hechas === tanda.length) globalThis.gcEvento?.('cuestionario', location.hash.slice(2)); } })))
       : [h('p', { class: 'vacio' }, falladas ? 'No tenés preguntas falladas. Hacé un simulacro de parcial para sumar práctica.' : 'Todavía no hay preguntas cargadas.')]));
   }
 }
