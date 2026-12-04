@@ -58,4 +58,5 @@ export const ICONOS = {
   indice: 'M5 6h2M10 6h9M5 12h2M10 12h9M5 18h2M10 18h9',
   inicio: 'M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z',
   simulacro: 'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2',
+  demostracion: 'M4 4h7v7H4zM13 13h7v7h-7zM11 7.5h4.5V13M8 11v5.5h5',
 };

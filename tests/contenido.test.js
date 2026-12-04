@@ -5,6 +5,7 @@ import { LABORATORIOS, cargarLaboratorio } from '../src/laboratorios/indice.js';
 import { FINALES } from '../src/examenes/finales.js';
 import { MODELOS_PARCIAL } from '../src/examenes/modelos-de-parcial.js';
 import { FORMULARIO } from '../src/estudio/formulario.js';
+import { DEMOSTRACIONES, corregir } from '../src/estudio/demostraciones.js';
 
 const modulos = await Promise.all(MODULOS.map((m) => cargarModulo(m.id)));
 
@@ -61,6 +62,28 @@ test('finales, modelos de parcial y fórmulas apuntan a módulos reales', () => 
     assert.ok(moduloPorId(g.modulo), g.modulo);
     juntar(`fórmulas ${g.modulo}`, g.formulas.map(([n]) => n));
   }
+});
+
+test('demostraciones bien formadas y apuntando a finales reales', () => {
+  const ids = new Set();
+  for (const d of DEMOSTRACIONES) {
+    assert.ok(!ids.has(d.id), `demostración repetida ${d.id}`);
+    ids.add(d.id);
+    assert.ok(moduloPorId(d.modulo), `${d.id}: módulo ${d.modulo}`);
+    assert.ok(d.hipotesis && d.tesis && d.pasos.length >= 3 && d.trampas.length >= 2, `${d.id}: incompleta`);
+    for (const [, por] of d.trampas) assert.ok(por, `${d.id}: trampa sin explicación`);
+    for (const [f, n] of d.finales || []) assert.ok(FINALES.find((x) => x.id === f)?.items.some((i) => i.n === n), `${d.id}: no existe el ítem ${n} del final ${f}`);
+    juntar(`demostración ${d.id}`, d.hipotesis, d.tesis, d.pasos.flat(), d.trampas.flat());
+  }
+});
+
+test('corregir: grupos intercambiables, trampas, faltantes y orden', () => {
+  const d = { pasos: ['a', ['b', 'c'], 'd'] };
+  assert.equal(corregir(d, [0, 1, 1, 2]).completo, true);
+  assert.deepEqual(corregir(d, [0, 1, -1, 1, 2]).estados, ['bien', 'bien', 'trampa', 'lugar', 'lugar']);
+  assert.equal(corregir(d, [0, 1, 1]).faltan, 1);
+  assert.equal(corregir(d, [1, 0, 1, 2]).completo, false);
+  assert.equal(corregir(d, []).faltan, 4);
 });
 
 test('ningún texto deja una fórmula abierta', () => {

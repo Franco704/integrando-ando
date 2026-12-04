@@ -154,3 +154,34 @@
 /* Vuelta al hub con las guías de todas las materias */
 .nav__hub { display: block; margin-top: var(--e-5); padding: 12px 14px; border: 1px solid var(--linea); border-radius: var(--r-medio); color: var(--tinta); font-size: .92rem; font-weight: 600; text-decoration: none; }
 .nav__hub:hover { border-color: var(--tinta-suave); }
+
+/* Rompecabezas de demostraciones */
+.puzzle { display: grid; gap: var(--e-3); padding: var(--e-5) 0; border-top: 1px solid var(--linea); grid-template-columns: minmax(0, 1fr); }
+.puzzle__cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
+.puzzle__titulo { font-size: var(--t-1); }
+.puzzle__enunciado { font-family: var(--f-texto); line-height: 1.6; }
+.puzzle__tablero { display: grid; gap: var(--e-4); }
+@media (min-width: 900px) { .puzzle__tablero { grid-template-columns: 1fr 1fr; align-items: start; } }
+.puzzle__rotulo { font-size: var(--t--1); color: var(--tinta-suave); margin-bottom: var(--e-2); }
+.puzzle__lista { list-style: none; margin: 0; padding: var(--e-2); display: grid; gap: var(--e-2); min-height: 96px; border: 1px dashed var(--linea); border-radius: var(--r-medio); }
+.puzzle__lista--armado { counter-reset: paso; background: var(--papel-2); }
+.puzzle__aviso:empty { display: none; }
+.puzzle__aviso { font-weight: 600; }
+.puzzle[data-resultado='bien'] .puzzle__aviso { color: var(--ok); }
+.pieza { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--e-1) var(--e-2); padding: var(--e-1) var(--e-2); border: 1px solid var(--linea); border-radius: var(--r-chico); background: var(--superficie); }
+.pieza__asa { cursor: grab; touch-action: none; user-select: none; color: var(--tinta-suave); font-size: 1.2rem; min-width: 32px; min-height: 44px; display: grid; place-items: center; }
+.pieza--arrastrando { opacity: .6; outline: 2px solid var(--eje); }
+.pieza--arrastrando .pieza__asa { cursor: grabbing; }
+.pieza__texto { all: unset; cursor: pointer; font-family: var(--f-texto); line-height: 1.55; padding: var(--e-2) 0; min-width: 0; overflow-wrap: anywhere; }
+.pieza__texto:focus-visible { outline: 2px solid var(--eje); outline-offset: 2px; border-radius: 4px; }
+.puzzle__lista--armado .pieza__texto::before { counter-increment: paso; content: counter(paso) '. '; font-weight: 700; color: var(--eje); }
+.pieza__flechas { display: flex; gap: 2px; }
+.pieza__flechas button { min-width: 36px; min-height: 44px; border: 0; border-radius: var(--r-chico); background: transparent; color: var(--tinta-suave); font-size: 1rem; cursor: pointer; }
+.pieza__flechas button:hover { background: var(--papel-2); color: var(--tinta); }
+.puzzle__lista:not(.puzzle__lista--armado) .pieza__flechas { display: none; }
+.pieza__por { grid-column: 1 / -1; font-family: var(--f-texto); font-size: var(--t--1); line-height: 1.5; padding: var(--e-2) var(--e-3); border-radius: var(--r-chico); background: var(--error-tenue); }
+.pieza[data-estado='bien'] { border-color: var(--ok); background: var(--ok-tenue); }
+.pieza[data-estado='lugar'] { border-color: var(--acento3); border-style: dashed; }
+.pieza[data-estado='trampa'] { border-color: var(--error); }
+.demo__finales { font-size: var(--t--1); color: var(--tinta-suave); margin: var(--e-3) 0 var(--e-2); }
+.demo__finales a { color: var(--eje); }

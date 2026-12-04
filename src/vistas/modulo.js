@@ -3,6 +3,8 @@ import { texto, enLinea } from '../ui/atomos/matematica.js';
 import { boton, chip } from '../ui/atomos/controles.js';
 import { bloqueTeoria, ejercicio, pregunta } from '../ui/moleculas/moleculas.js';
 import { marcoLaboratorio } from '../ui/organismos/laboratorio.js';
+import { demostracionLeida } from '../ui/organismos/demostracion.js';
+import { demostracionesDe } from '../estudio/demostraciones.js';
 import { cargarModulo, MODULOS, UNIDADES, PARCIALES } from '../temario/indice.js';
 import { cargarLaboratorio } from '../laboratorios/indice.js';
 import { itemsDeModulo } from '../examenes/finales.js';
@@ -19,8 +21,10 @@ export function vistaModulo(raiz, { id }, { almacen }) {
     document.title = `TP ${mod.tp}: ${mod.titulo} · Integrando Ando`;
     const parcial = PARCIALES[mod.parcial - 1];
     const enFinales = itemsDeModulo(id);
+    const demos = demostracionesDe(id);
     const secciones = [
       ['teoria', 'Teoría', mod.teoria?.length],
+      ['demostraciones', 'Demostraciones', demos.length],
       ['laboratorio', 'Laboratorio', mod.labs.length],
       ['ejercicios', 'Ejercicios resueltos', mod.ejercicios?.length],
       ['autoevaluacion', 'Autoevaluación', mod.preguntas?.length],
@@ -52,6 +56,11 @@ export function vistaModulo(raiz, { id }, { almacen }) {
       mod.teoria?.length && h('section', { class: 'modulo__seccion', id: 'teoria' },
         h('h2', { class: 'modulo__h2' }, 'Teoría'),
         mod.teoria.map(bloqueTeoria)),
+
+      demos.length && h('section', { class: 'modulo__seccion', id: 'demostraciones' },
+        h('h2', { class: 'modulo__h2' }, 'Demostraciones'),
+        h('p', { class: 'modulo__ayuda' }, 'En el final se pide enunciar con hipótesis y tesis, y demostrar. Leela, tapala y escribila; después armala como rompecabezas.'),
+        demos.map(demostracionLeida)),
 
       mod.labs.length && h('section', { class: 'modulo__seccion modulo__seccion--ancha', id: 'laboratorio' },
         h('h2', { class: 'modulo__h2' }, mod.labs.length > 1 ? 'Laboratorios' : 'Laboratorio'),

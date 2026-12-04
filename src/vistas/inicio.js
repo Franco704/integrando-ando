@@ -16,7 +16,7 @@ export function vistaInicio(raiz, _params, { almacen }) {
     ? {
       titulo: 'Preparar el final de Análisis II',
       bajada: 'El final es escrito y teórico-práctico: definiciones, teoremas con su demostración y verdadero o falso justificado. Acá están los finales tomados desde 2024, resueltos, y un simulacro armado con la misma estructura.',
-      acciones: [enlaceBoton('#/simulacro/final', 'Hacer un simulacro', 'primario', 'examen'), enlaceBoton('#/finales', 'Ver finales resueltos', 'secundario')],
+      acciones: [enlaceBoton('#/simulacro/final', 'Hacer un simulacro', 'primario', 'examen'), enlaceBoton('#/finales', 'Ver finales resueltos', 'secundario'), enlaceBoton('#/demostraciones', 'Armar demostraciones', 'fantasma', 'demostracion')],
     }
     : {
       titulo: 'Análisis Matemático II, derivando e integrando',

@@ -9,6 +9,7 @@ import { vistaLaboratorios, vistaLaboratorio } from './vistas/laboratorios.js';
 import { vistaFinales, vistaFinal, vistaModelo } from './vistas/finales.js';
 import { vistaSimulacro, vistaSimulacroFinal } from './vistas/simulacro.js';
 import { vistaFormulario } from './vistas/formulario.js';
+import { vistaDemostraciones } from './vistas/demostraciones.js';
 
 const almacen = crearAlmacen();
 const ctx = { almacen };
@@ -76,6 +77,7 @@ const router = crearRouter(principal, [
   { patron: '/simulacro/parcial/:n', vista: con(vistaSimulacro) },
   { patron: '/simulacro/:n', vista: con(vistaSimulacro) },
   { patron: '/formulario', vista: con(vistaFormulario) },
+  { patron: '/demostraciones', vista: con(vistaDemostraciones) },
 ], {
   alCambiar(ruta) {
     if (ruta === '/') document.title = 'Integrando Ando · Análisis Matemático II';

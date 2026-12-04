@@ -14,6 +14,7 @@ const herramientas = (s) => [
   ['#/laboratorios', 'Laboratorios', 'lab'],
   ['#/finales', 'Finales resueltos', 'examen'],
   ['#/formulario', 'Hoja de fórmulas', 'formula'],
+  ['#/demostraciones', 'Demostraciones', 'demostracion'],
   [simulacro(s), 'Simulacro', 'simulacro'],
   ['#/simulacro/falladas', 'Repasar', 'reiniciar'],
 ];
