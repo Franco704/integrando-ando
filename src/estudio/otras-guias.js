@@ -1,5 +1,8 @@
 // Las otras guías de estudio de la UTN, agrupadas por año de la carrera.
 export const OTRAS_GUIAS = [
+  { anio: '1.er año', guias: [
+    ['Proyectando Ando', 'Álgebra y Geometría Analítica: matrices, vectores, recta y plano, cónicas', 'proyectando-ando'],
+  ] },
   { anio: '2.º año', guias: [
     ['Operando Ando', 'Sistemas Operativos: procesos, planificación, memoria y archivos', 'operando-ando'],
     ['Induciendo Ando', 'Física II: campos, circuitos, inducción, ondas y calor, con simuladores', 'induciendo-ando'],

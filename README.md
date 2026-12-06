@@ -46,6 +46,10 @@ npm test
 
 ## También probá
 
+### 1.er año
+
+- [Proyectando Ando](https://franco704.github.io/proyectando-ando/): Álgebra y Geometría Analítica ([repositorio](https://github.com/Franco704/proyectando-ando))
+
 ### 2.º año
 
 - [Operando Ando](https://franco704.github.io/operando-ando/): Sistemas Operativos ([repositorio](https://github.com/Franco704/operando-ando))
